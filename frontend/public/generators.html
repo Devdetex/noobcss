@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Generators - Noob CSS</title>
+    <meta name="description" content="Professional CSS generators for gradients, shadows, flexbox, animations, and more. Generate CSS code instantly!">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="generators.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html" style="color: inherit; text-decoration: none;">Noob CSS</a></h1>
+                <p class="tagline">Modern CSS Tools & Generators</p>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="generators.html" class="nav-link active">CSS Generators</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main generators-page">
+        <div class="container">
+            <h2 class="page-title">CSS Generators</h2>
+            <p class="page-subtitle">Create professional CSS code with live preview and one-click copy</p>
+
+            <!-- Gradient Generator -->
+            <section id="gradient" class="generator-section">
+                <h3 class="generator-title">🎨 Gradient Generator</h3>
+                <div class="generator-content">
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Gradient Type:</label>
+                            <select id="gradientType">
+                                <option value="linear">Linear</option>
+                                <option value="radial">Radial</option>
+                                <option value="conic">Conic</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Direction:</label>
+                            <input type="range" id="gradientAngle" min="0" max="360" value="90">
+                            <span id="gradientAngleValue">90°</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Color 1:</label>
+                            <input type="color" id="gradientColor1" value="#667eea">
+                        </div>
+                        <div class="control-group">
+                            <label>Color 2:</label>
+                            <input type="color" id="gradientColor2" value="#764ba2">
+                        </div>
+                        <button class="reset-btn" onclick="resetGradient()">Reset</button>
+                    </div>
+                    <div class="preview-panel">
+                        <div class="preview-box" id="gradientPreview"></div>
+                    </div>
+                    <div class="code-panel">
+                        <div class="code-header">
+                            <span>CSS Code</span>
+                            <button class="copy-btn" onclick="copyCss('gradientCode')">Copy CSS</button>
+                        </div>
+                        <pre id="gradientCode"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Shadow Generator -->
+            <section id="shadow" class="generator-section">
+                <h3 class="generator-title">💫 Box Shadow Generator</h3>
+                <div class="generator-content">
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Horizontal Offset:</label>
+                            <input type="range" id="shadowX" min="-50" max="50" value="10">
+                            <span id="shadowXValue">10px</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Vertical Offset:</label>
+                            <input type="range" id="shadowY" min="-50" max="50" value="10">
+                            <span id="shadowYValue">10px</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Blur Radius:</label>
+                            <input type="range" id="shadowBlur" min="0" max="100" value="20">
+                            <span id="shadowBlurValue">20px</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Spread Radius:</label>
+                            <input type="range" id="shadowSpread" min="-50" max="50" value="0">
+                            <span id="shadowSpreadValue">0px</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Shadow Color:</label>
+                            <input type="color" id="shadowColor" value="#000000">
+                        </div>
+                        <div class="control-group">
+                            <label>Opacity:</label>
+                            <input type="range" id="shadowOpacity" min="0" max="100" value="30">
+                            <span id="shadowOpacityValue">0.3</span>
+                        </div>
+                        <button class="reset-btn" onclick="resetShadow()">Reset</button>
+                    </div>
+                    <div class="preview-panel">
+                        <div class="preview-box shadow-preview" id="shadowPreview"></div>
+                    </div>
+                    <div class="code-panel">
+                        <div class="code-header">
+                            <span>CSS Code</span>
+                            <button class="copy-btn" onclick="copyCss('shadowCode')">Copy CSS</button>
+                        </div>
+                        <pre id="shadowCode"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flexbox Generator -->
+            <section id="flexbox" class="generator-section">
+                <h3 class="generator-title">📦 Flexbox Generator</h3>
+                <div class="generator-content">
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Flex Direction:</label>
+                            <select id="flexDirection">
+                                <option value="row">Row</option>
+                                <option value="column">Column</option>
+                                <option value="row-reverse">Row Reverse</option>
+                                <option value="column-reverse">Column Reverse</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Justify Content:</label>
+                            <select id="justifyContent">
+                                <option value="flex-start">Flex Start</option>
+                                <option value="center">Center</option>
+                                <option value="flex-end">Flex End</option>
+                                <option value="space-between">Space Between</option>
+                                <option value="space-around">Space Around</option>
+                                <option value="space-evenly">Space Evenly</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Align Items:</label>
+                            <select id="alignItems">
+                                <option value="stretch">Stretch</option>
+                                <option value="flex-start">Flex Start</option>
+                                <option value="center">Center</option>
+                                <option value="flex-end">Flex End</option>
+                                <option value="baseline">Baseline</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Flex Wrap:</label>
+                            <select id="flexWrap">
+                                <option value="nowrap">No Wrap</option>
+                                <option value="wrap">Wrap</option>
+                                <option value="wrap-reverse">Wrap Reverse</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Gap:</label>
+                            <input type="range" id="flexGap" min="0" max="50" value="10">
+                            <span id="flexGapValue">10px</span>
+                        </div>
+                        <button class="reset-btn" onclick="resetFlexbox()">Reset</button>
+                    </div>
+                    <div class="preview-panel">
+                        <div class="preview-box flexbox-preview" id="flexboxPreview">
+                            <div class="flex-item">1</div>
+                            <div class="flex-item">2</div>
+                            <div class="flex-item">3</div>
+                            <div class="flex-item">4</div>
+                        </div>
+                    </div>
+                    <div class="code-panel">
+                        <div class="code-header">
+                            <span>CSS Code</span>
+                            <button class="copy-btn" onclick="copyCss('flexboxCode')">Copy CSS</button>
+                        </div>
+                        <pre id="flexboxCode"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Animated Text Generator -->
+            <section id="animated-text" class="generator-section">
+                <h3 class="generator-title">✨ Animated Text Generator</h3>
+                <div class="generator-content">
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Animation Type:</label>
+                            <select id="animationType">
+                                <option value="fade">Fade In</option>
+                                <option value="slide">Slide In</option>
+                                <option value="bounce">Bounce</option>
+                                <option value="glow">Glow</option>
+                                <option value="typewriter">Typewriter</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Duration (seconds):</label>
+                            <input type="range" id="animationDuration" min="0.5" max="5" step="0.1" value="2">
+                            <span id="animationDurationValue">2s</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Text Color:</label>
+                            <input type="color" id="textColor" value="#667eea">
+                        </div>
+                        <div class="control-group">
+                            <label>Text:</label>
+                            <input type="text" id="animatedTextInput" value="Animated Text" placeholder="Enter your text">
+                        </div>
+                        <button class="reset-btn" onclick="resetAnimatedText()">Reset</button>
+                    </div>
+                    <div class="preview-panel">
+                        <div class="preview-box animated-text-preview">
+                            <h2 id="animatedTextPreview" class="animated-text">Animated Text</h2>
+                        </div>
+                    </div>
+                    <div class="code-panel">
+                        <div class="code-header">
+                            <span>CSS Code</span>
+                            <button class="copy-btn" onclick="copyCss('animatedTextCode')">Copy CSS</button>
+                        </div>
+                        <pre id="animatedTextCode"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Border Radius Generator -->
+            <section id="border-radius" class="generator-section">
+                <h3 class="generator-title">🔲 Border Radius Generator</h3>
+                <div class="generator-content">
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Top Left:</label>
+                            <input type="range" id="radiusTopLeft" min="0" max="100" value="20">
+                            <span id="radiusTopLeftValue">20px</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Top Right:</label>
+                            <input type="range" id="radiusTopRight" min="0" max="100" value="20">
+                            <span id="radiusTopRightValue">20px</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Bottom Right:</label>
+                            <input type="range" id="radiusBottomRight" min="0" max="100" value="20">
+                            <span id="radiusBottomRightValue">20px</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Bottom Left:</label>
+                            <input type="range" id="radiusBottomLeft" min="0" max="100" value="20">
+                            <span id="radiusBottomLeftValue">20px</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Background Color:</label>
+                            <input type="color" id="radiusBgColor" value="#667eea">
+                        </div>
+                        <button class="reset-btn" onclick="resetBorderRadius()">Reset</button>
+                    </div>
+                    <div class="preview-panel">
+                        <div class="preview-box" id="borderRadiusPreview" style="background: #667eea;"></div>
+                    </div>
+                    <div class="code-panel">
+                        <div class="code-header">
+                            <span>CSS Code</span>
+                            <button class="copy-btn" onclick="copyCss('borderRadiusCode')">Copy CSS</button>
+                        </div>
+                        <pre id="borderRadiusCode"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Background Generator -->
+            <section id="background" class="generator-section">
+                <h3 class="generator-title">🎭 Background Pattern Generator</h3>
+                <div class="generator-content">
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Pattern Type:</label>
+                            <select id="patternType">
+                                <option value="dots">Dots</option>
+                                <option value="grid">Grid</option>
+                                <option value="stripes">Stripes</option>
+                                <option value="zigzag">Zigzag</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Pattern Size:</label>
+                            <input type="range" id="patternSize" min="10" max="100" value="20">
+                            <span id="patternSizeValue">20px</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Pattern Color:</label>
+                            <input type="color" id="patternColor" value="#667eea">
+                        </div>
+                        <div class="control-group">
+                            <label>Background Color:</label>
+                            <input type="color" id="patternBgColor" value="#ffffff">
+                        </div>
+                        <button class="reset-btn" onclick="resetBackground()">Reset</button>
+                    </div>
+                    <div class="preview-panel">
+                        <div class="preview-box" id="backgroundPreview"></div>
+                    </div>
+                    <div class="code-panel">
+                        <div class="code-header">
+                            <span>CSS Code</span>
+                            <button class="copy-btn" onclick="copyCss('backgroundCode')">Copy CSS</button>
+                        </div>
+                        <pre id="backgroundCode"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Glassmorphism Generator -->
+            <section id="glassmorphism" class="generator-section">
+                <h3 class="generator-title">🪟 Glassmorphism Generator</h3>
+                <div class="generator-content">
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Blur:</label>
+                            <input type="range" id="glassBlur" min="0" max="30" value="10">
+                            <span id="glassBlurValue">10px</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Transparency:</label>
+                            <input type="range" id="glassOpacity" min="0" max="100" value="20">
+                            <span id="glassOpacityValue">0.2</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Border Opacity:</label>
+                            <input type="range" id="glassBorderOpacity" min="0" max="100" value="30">
+                            <span id="glassBorderOpacityValue">0.3</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Glass Color:</label>
+                            <input type="color" id="glassColor" value="#ffffff">
+                        </div>
+                        <div class="control-group">
+                            <label>Border Radius:</label>
+                            <input type="range" id="glassRadius" min="0" max="50" value="16">
+                            <span id="glassRadiusValue">16px</span>
+                        </div>
+                        <button class="reset-btn" onclick="resetGlassmorphism()">Reset</button>
+                    </div>
+                    <div class="preview-panel">
+                        <div class="preview-box glass-preview" id="glassmorphismPreview">
+                            <div id="glassElement" class="glass-element">
+                                <h3>Glassmorphism</h3>
+                                <p>Beautiful glass effect</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-panel">
+                        <div class="code-header">
+                            <span>CSS Code</span>
+                            <button class="copy-btn" onclick="copyCss('glassmorphismCode')">Copy CSS</button>
+                        </div>
+                        <pre id="glassmorphismCode"></pre>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Noob CSS. All rights reserved.</p>
+            <p>Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="generators.js"></script>
+</body>
+</html>
